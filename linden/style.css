@@ -1,0 +1,28 @@
+body{--bg:#f8f6ee;--ink:#303b2b}html{scroll-behavior:smooth}
+.room{height:94svh;min-height:560px;position:relative;isolation:isolate;overflow:hidden;color:white}
+.back,.room:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:opacity 1s;opacity:0}
+.show{opacity:1}
+.room:after{content:'';z-index:-1;opacity:1;background:linear-gradient(90deg,#11190daf,transparent 80%),linear-gradient(#17171055,transparent 30%,#16110e21)}
+header{border-bottom:1px solid #fff5}
+.logo,h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em}
+.logo{font-size:32px}
+.hero{position:absolute;top:52%;transform:translateY(-50%);left:7%}
+h1{font-size:clamp(74px,10vw,165px);line-height:.94;margin:30px 0 46px}
+.action{background:#faf9f1;color:#263026;border-radius:0}
+.switch{position:absolute;bottom:6%;right:6%;font-size:13px}
+.switch button{font-size:23px;border:1px solid #fff9;width:46px;height:46px;border-radius:50%}
+#shop{padding:8vw 5%}.heading{margin-bottom:42px;align-items:baseline;flex-wrap:wrap}
+h2{font-size:clamp(40px,5vw,88px)}
+.filters button{margin-right:20px;padding-bottom:5px;opacity:.65}
+.filters [aria-pressed=true]{border-bottom:1px solid;opacity:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:50px 2vw}
+.piece{width:100%;overflow:hidden}
+.piece img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s}
+.piece:hover img{transform:scale(1.03)}
+h3{font-size:28px;margin:20px 0 10px}.add{font-size:13px;text-decoration:underline}
+#about{display:flex;background:#414834;color:var(--bg);align-items:center}
+#about img{object-fit:cover;width:50%;height:40vw}
+#about>div{padding:6%}#about p{max-width:26em;line-height:1.7;margin:22px 0 36px}#about h2{margin-top:28px}#about a{border-bottom:1px solid;padding-bottom:5px}
+dialog h2{font-size:32px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.logo{font-size:26px}#about{display:block}#about img{width:100%;height:90vw}#about>div{padding:12% 7%}#shop{padding:60px 6%}.piece img{aspect-ratio:1}.room{height:90svh}.hero{top:48%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

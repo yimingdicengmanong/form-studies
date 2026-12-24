@@ -1,0 +1,8 @@
+<dialog ref="bag" @click.self="$refs.bag.close()" aria-label="Shopping bag" data-lenis-prevent>
+<div class="row"><h2>{{order?'Order preview':'Your bag'}} ({{count}})</h2><button aria-label="Close" @click="$refs.bag.close()">×</button></div>
+<p v-if="!count">Your bag is empty.</p>
+<div class="row line" v-for="(x,i) in bag"><strong>{{x.name}}</strong><span style="white-space:nowrap"><button v-if="!order" aria-label="Decrease" @click="step(i,-1)">−</button>　{{x.qty}}　<button v-if="!order" aria-label="Increase" @click="step(i,1)">+</button></span><span>${{x.price*x.qty}}</span></div>
+<div v-if="count" class="row">Subtotal <b>${{total}} USD</b></div>
+<button class="buy" v-if="count" @click="order=!order">{{order?'Edit bag':'Review order →'}}</button>
+<small>Portfolio demo · No payment or order will be processed.</small>
+</dialog>

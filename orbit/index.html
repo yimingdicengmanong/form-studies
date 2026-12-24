@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Orbit One · Wireless speaker</title><meta name="description" content="Experience Orbit One, a cylindrical wireless speaker with a precision mesh shell. Rotate it in 3D and choose a finish."></head>
+<body class="orbit"><div id="app" v-cloak>
+<div class="reel"><div class="sticky">
+<header><a href="../" class="logo" title="All projects"><i>◍</i> orbit</a><nav><a href="#object">Speaker</a><a href="#design">Design</a><a href="#specs">Specifications</a></nav><button @click="open">Bag ({{count}})　<svg width="17" height="19" viewBox="0 0 18 20" stroke="currentColor" fill="none"><path d="M2 6h14l1 13H1zM6 8V4a3 3 0 0 1 6 0v4"/></svg></button></header>
+<div id="object"></div><div class="visual"><div class="rings"></div><div class="shadow"></div>
+<div class="stage" tabindex="0" role="group" aria-label="3D product · Drag or use arrow keys to rotate"></div></div>
+<div class="intro copy"><div class="tag">●　 Wireless audio　 /　 01</div>
+<h1>Orbit<br><em>One.</em></h1>
+<p>Room-filling sound.<br> One continuous surface.</p></div>
+<div class="story copy"><div class="tag">02　/　Design</div><h2>A wider<br><em>wave.</em></h2><p>A seamless perforated grille wraps around the driver for sound in every direction.</p></div>
+<div class="picker">
+<div class="tag">Finish　<span aria-live="polite">{{product.colors[shade][0]}}</span></div>
+<div class="samples"><button v-for="([name,color],i) in product.colors" :style="{background:color}" :aria-label="name" :aria-pressed="i===shade" @click="choose(i)"></button></div>
+<button class="buy add" @click="add()">Add to bag　 /　 ${{product.price}} <span>↗</span></button></div>
+<div class="rotate"><button data-turn="-.75" aria-label="Rotate left">←</button><button class="tag" data-turn="0">⟲　Drag to rotate</button><button data-turn=".75" aria-label="Rotate right">→</button></div>
+<a href="#specs" class="down tag">↓　Scroll to explore</a></div><div id="design"></div></div>
+<section id="specs"><div class="tag">Technical notes　 /　 03</div><h2>Inside Orbit.</h2>
+<div class="row"><span>Enclosure</span><b>Anodized aluminium</b></div><div class="row"><span>Playback</span><b>Up to 18 hours</b></div><div class="row"><span>Charging</span><b>USB-C</b></div><div class="row"><span>Dimensions</span><b>Ø 98 × 145 mm</b></div>
+<div class="row"><a href="#app">↑ Back to top</a><button class="buy" @click="add()">Add {{product.title}}　↗</button></div></section>
+<footer><a href="../">← All studies</a><span>Concept store · 02 / 03</span><a href="../linden/">Next project ↗</a></footer>
+<dialog ref="bag" @click.self="$refs.bag.close()" aria-label="Shopping bag" data-lenis-prevent>
+<div class="row"><h2>{{order?'Order preview':'Your bag'}} ({{count}})</h2><button aria-label="Close" @click="$refs.bag.close()">×</button></div>
+<p v-if="!count">Your bag is empty.</p>
+<div class="row line" v-for="(x,i) in bag"><strong>{{x.name}}</strong><span style="white-space:nowrap"><button v-if="!order" aria-label="Decrease" @click="step(i,-1)">−</button>　{{x.qty}}　<button v-if="!order" aria-label="Increase" @click="step(i,1)">+</button></span><span>${{x.price*x.qty}}</span></div>
+<div v-if="count" class="row">Subtotal <b>${{total}} USD</b></div>
+<button class="buy" v-if="count" @click="order=!order">{{order?'Edit bag':'Review order →'}}</button>
+<small>Portfolio demo · No payment or order will be processed.</small>
+</dialog>
+</div><script type="module" src="../studio.ts"></script></body></html>

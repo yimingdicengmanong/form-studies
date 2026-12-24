@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,a{color:inherit;font:inherit;cursor:pointer;background:none;border:none;padding:0;text-decoration:none}
+button{transition:opacity .22s,transform .22s}
+button:hover,a:hover{opacity:.75}
+a:focus-visible,button:focus-visible{outline:3px solid #db653c;outline-offset:5px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header,footer{padding:0 5%;height:86px;position:relative;z-index:3;font-size:14px}
+nav{display:flex;gap:36px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.buy,.action{display:inline-flex;align-items:center;justify-content:center;gap:30px;background:var(--ink);color:var(--bg);padding:18px 26px;font-size:14px;border-radius:40px}
+dialog{border:0;padding:32px;background:var(--bg);color:var(--ink);max-height:93dvh;width:min(94vw,540px);border-radius:16px}
+dialog::backdrop{background:#10101688;backdrop-filter:blur(6px)}
+body:has(dialog[open]){overflow:hidden}
+dialog .row{padding:18px 0}
+dialog .line{border-bottom:1px solid #8886;font-size:15px}
+dialog button{font-size:21px}
+dialog .buy{width:100%;margin-top:18px}
+dialog p{margin:20px 0;line-height:1.55}
+dialog small{display:block;margin:14px 0;opacity:.75}
+dialog img{width:100%;max-height:40vh;object-fit:cover}
+[v-cloak]{visibility:hidden}
+footer{border-top:1px solid #8885}
+@media(max-width:760px){header,footer{height:66px;font-size:12px}nav{display:none}dialog{padding:20px}.tag{font-size:10px}.buy,.action{padding:15px 21px}footer{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

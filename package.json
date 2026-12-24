@@ -1,0 +1,23 @@
+{
+  "name": "form-studies",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "node pack.cjs && vite",
+    "build": "node pack.cjs && vite build",
+    "preview": "vite preview",
+    "test": "node test.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.18",
+    "playwright-core": "^1.51.1",
+    "three": "^0.170.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vue": "^3.5.48"
+  },
+  "private": true
+}
