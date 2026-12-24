@@ -5,8 +5,8 @@ body{--bg:#ede6d9;--ink:#30251f;--accent:#89583b}
 .orbit .sticky{background:radial-gradient(ellipse at 71% 50%,#263e9d 0%,#111933 34%,#080a11 68%)}
 #object,#design{position:absolute;top:0}
 #design{top:108svh}
-.sola{--fallback:url('/home/sola.png')}
-.orbit{--fallback:url('/home/orbit.png')}
+.sola{--fallback:url('/home/sola-900.webp')}
+.orbit{--fallback:url('/home/orbit-900.webp')}
 .stage.fallback~*{pointer-events:none}
 .sticky:has(.fallback) .rotate,.sticky:has(.fallback) .samples{display:none}
 header{border-bottom:1px solid #8884}

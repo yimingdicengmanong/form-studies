@@ -1,0 +1,9 @@
+<section class="cart"><h2>Your bag</h2>
+{% if cart.item_count > 0 %}<form action="{{ routes.cart_url }}" method="post">
+{% for line in cart.items %}<div class="line"><a href="{{ line.url }}">{{ line.title | escape }}</a>
+<input aria-label="Quantity" type="number" min="0" name="updates[]" value="{{ line.quantity }}">
+<a href="{{ line.url_to_remove }}">Remove</a><strong>{{ line.final_line_price | money }}</strong></div>{% endfor %}
+<h3>Total {{ cart.total_price | money_with_currency }}</h3>
+<button name="update">Update bag</button> <button name="checkout">Checkout →</button></form>
+{% else %}<p>Your bag is empty.</p>{% endif %}
+<a href="{{ routes.root_url }}">← Keep shopping</a></section>

@@ -2,13 +2,22 @@
 
 [作品总览 / View live](https://yimingdicengmanong.github.io/form-studies/)
 
-三组独立的产品页面，围绕「如何用交互说明产品」设计。站点共享购物袋与测试脚本，分别提供独立入口。品牌、规格与售价为概念展示，购物袋仅在浏览器本地保存，无支付、订单或用户追踪。
+四组独立的产品页面，围绕「如何用交互说明产品」设计。站点共享购物袋与测试脚本，分别提供独立入口。品牌、规格与售价为概念展示，购物袋仅在浏览器本地保存，无支付、订单或用户追踪。
 
 | 作品 | 技术与交互 | 源码 |
 | --- | --- | --- |
 | [Sola Eyewear](https://yimingdicengmanong.github.io/form-studies/sola/) | 超椭圆镜框、曲线镜腿、镜片拆解、材质切换 | [页面](sola/page.html) · [模型](studio.ts) |
 | [Orbit Audio](https://yimingdicengmanong.github.io/form-studies/orbit/) | GLSL 绘制交错微孔、动态光照、滚动运镜、配色切换 | [页面](orbit/page.html) · [着色器](studio.ts) |
 | [Linden House](https://yimingdicengmanong.github.io/form-studies/linden/) | 实景轮播、视差滚动、分类筛选、商品弹窗 | [页面](linden/page.html) · [目录](linden/main.ts) |
+
+## [Poma Soda · Shopify 主题](https://yimingdicengmanong.github.io/form-studies/poma/)
+
+[Liquid 源码](theme/) · [主题 ZIP](https://yimingdicengmanong.github.io/form-studies/poma/poma-theme.zip)
+
+静态预览使用 LiquidJS 和演示商品数据生成，购物袋使用 localStorage。实际 Shopify 主题使用店铺商品、原生商品表单和购物车。未连接正式店铺测试。上传 ZIP 后在模板编辑器的 Soda showcase 选择已发布的饮料商品系列（最多展示 6 款），为商品配置图片、价格和包装变体。上线前在测试店验证购物车、结账与配送。该主题面向单系列展示，不含完整商用店铺的所有模板。
+
+## 加载策略
+首页和商品图片采用多尺寸 WebP、首屏预加载及非首屏懒加载。WebGL 初始化期间先显示同款产品静态图。使用 node smoke.cjs 测试由 vite build --outDir release 生成的文件。
 
 ## 运行
 

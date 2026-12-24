@@ -1,0 +1,10 @@
+<!doctype html><html lang="{{ request.locale.iso_code }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page_title | escape }} — {{ shop.name | escape }}</title>
+<link rel="canonical" href="{{ canonical_url }}">
+<meta name="description" content="{{ page_description | escape }}">
+{{ content_for_header }}
+{{ 'poma.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'poma.js' | asset_url }}" defer></script></head>
+<body><header><a class="logo" href="{{ routes.root_url }}">{{ shop.name | escape }}</a><nav><a href="{{ routes.root_url }}#shop">Shop soda</a><a href="{{ routes.root_url }}#story">Our process</a></nav><a class="bag" href="{{ routes.cart_url }}">Bag ({{ cart.item_count }})</a></header>
+<main>{{ content_for_layout }}</main><footer><a href="{{ routes.root_url }}">{{ shop.name | escape }}®</a><a href="#top" onclick="window.scrollTo(0,0)">Back to top ↑</a></footer></body></html>

@@ -1,0 +1,1 @@
+<section class="cart"><h2>{{ collection.title | escape }}</h2>{% paginate collection.products by 24 %}{% for item in collection.products %}<a class="line" href="{{ item.url }}">{{ item.title | escape }} <span>{{ item.price_min | money }} ↗</span></a>{% endfor %}{{ paginate | default_pagination }}{% endpaginate %}</section>

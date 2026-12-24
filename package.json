@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "dev": "node pack.cjs && vite",
-    "build": "node pack.cjs && vite build",
+    "dev": "node theme.cjs && node pack.cjs && vite",
+    "build": "node theme.cjs && node pack.cjs && vite build",
     "preview": "vite preview",
     "test": "node test.cjs"
   },
@@ -19,5 +19,9 @@
     "vite": "^6.4.6",
     "vue": "^3.5.48"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "fflate": "^0.8.4",
+    "liquidjs": "^10.31.1"
+  }
 }

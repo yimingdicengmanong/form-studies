@@ -1,0 +1,12 @@
+<article class="taste"><div class="text">
+<a href="{{ routes.root_url }}">← All flavours</a>
+<h1>{{ product.title | escape }}</h1>
+<div class="desc">{{ product.description | strip_html | escape }}</div>
+{% form 'product', product %}
+<label for="pack">Choose a pack</label>
+<select name="id" id="pack">
+{% for variant in product.variants %}<option value="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>{{ variant.title | escape }} · {{ variant.price | money }}{% unless variant.available %} · Sold out{% endunless %}</option>{% endfor %}
+</select>
+<button class="cta add" {% unless product.available %}disabled{% endunless %}>{% if product.available %}Add to bag +{% else %}Sold out{% endif %}</button>{{ form.errors | default_errors }}
+{% endform %}</div>
+<div class="visual">{% if product.featured_image %}{{ product.featured_image | image_url: width: 1080 | image_tag: widths: '360, 560, 780, 1080', sizes: '(max-width: 720px) 80vw, 42vw', alt: product.title }}{% else %}<div class="can"><strong>{{ shop.name | escape }}</strong><div class="fruit">✳</div><b>{{ product.title | escape }}</b><small>SPARKLING　 /　 330 ML</small></div>{% endif %}</div></article>

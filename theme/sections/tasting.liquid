@@ -1,0 +1,19 @@
+<section id="shop" data-soda>
+{% assign chosen = section.settings.range | default: collections.all %}
+{% for item in chosen.products limit: 6 %}
+<article class="taste" data-tone="{{ forloop.index0 | modulo: 3 }}" {% unless forloop.first %}hidden{% endunless %}>
+<div class="text"><span class="label">✳　 {{ section.settings.kicker | escape }}</span><h1>{{ item.title | escape }}</h1>
+<div class="desc">{{ item.description | strip_html | truncate: 145 | escape }}</div>
+<a class="cta" href="{{ item.url }}">View packs <span>{{ item.price_min | money }}　↗</span></a></div>
+<div class="visual">{% if item.featured_image %}
+{{ item.featured_image | image_url: width: 1080 | image_tag: widths: '360, 560, 780, 1080', sizes: '(max-width: 720px) 80vw, 42vw', alt: item.title }}
+{% else %}<div class="can"><strong>{{ shop.name | escape }}</strong><div class="fruit">✳</div><b>{{ item.title | escape }}</b><small>SPARKLING　 /　 330 ML</small></div>{% endif %}</div>
+<div class="controls"><button aria-label="Previous flavour" data-prev>←</button><span>0{{ forloop.index }} / 0{{ forloop.length }}</span><button aria-label="Next flavour" data-next>→</button></div>
+</article>
+{% else %}<p class="empty">Choose a collection in the theme editor to feature your drinks.</p>{% endfor %}
+</section>
+<div class="strip">✳　 REAL FRUIT　　✳　 BIG BUBBLES　　✳　 SERVE COLD　　✳　 REAL FRUIT　　✳　 BIG BUBBLES　　✳　 SERVE COLD　　✳　 REAL FRUIT</div>
+<section id="story"><div class="label">Our process / 01</div><h2>{{ section.settings.heading | escape }}</h2><p>{{ section.settings.story | escape }}</p><a href="#shop">Explore the flavours ↑</a></section>
+{% schema %}
+{"name":"Soda showcase","settings":[{"type":"collection","id":"range","label":"Featured drinks"},{"type":"text","id":"kicker","label":"Eyebrow","default":"Botanical soda"},{"type":"text","id":"heading","label":"Heading","default":"Fruit first. Fizz second."},{"type":"textarea","id":"story","label":"Story","default":"We pair ripe fruit with a pinch of botanicals, add cold sparkling water and seal each batch while the bubbles are small. Serve over ice with a twist of citrus."}],"presets":[{"name":"Soda showcase"}]}
+{% endschema %}

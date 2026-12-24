@@ -147,3 +147,5 @@ function start(){
 }
 try{start()}catch(e){mount.classList.add('fallback');console.warn('WebGL unavailable',e)}
 
+
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector("#start")?.remove()))
