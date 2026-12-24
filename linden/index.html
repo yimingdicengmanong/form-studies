@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linden House — Furniture & Lighting</title><meta name="description" content="Explore the Linden House collection of warm, considered seating, sofas and lighting for everyday spaces.">  <script type="module" crossorigin src="../assets/index-BlnUZcQj.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/ScrollTrigger-DzglMmiY.js">
+  <link rel="stylesheet" crossorigin href="../assets/ScrollTrigger-DpdX3jHc.css">
+  <link rel="stylesheet" crossorigin href="../assets/index-CLTLQP5J.css">
+</head>
+<body><div id="app" v-cloak>
+<section class="room">
+<header><a class="logo" href="../">Linden House</a><nav><a href="#shop">Collection</a><a href="#about">Our studio</a></nav><button @click="open">Bag　({{count}})</button></header>
+<div class="hero"><div class="tag">Volume N° 01　　—　　Living</div><h1>A quieter<br><em>home.</em></h1><a class="action" href="#shop">Shop the collection　　 ↓</a></div>
+<div class="switch row"><button aria-label="Previous room" @click="slide=1-slide">←</button><span>0{{slide+1}}　/　02</span><button aria-label="Next room" @click="slide=1-slide">→</button></div>
+<img class="back" v-for="(url,i) in rooms" :src="url" :class="{show:i===slide}" alt="">
+</section>
+<section id="shop"><div class="row heading"><h2>Considered pieces</h2><div class="filters"><button v-for="f in ['All','Seating','Lighting']" @click="filter=f" :aria-pressed="filter===f">{{f}}</button></div></div>
+<div class="grid"><article v-for="(p,i) in items" v-show="filter==='All'||filter===p.type">
+<button class="piece" @click="details(i)"><img loading="lazy" :src="p.src" :alt="p.title"><div class="row"><h3>{{p.title}}</h3><span>${{p.price}}</span></div></button>
+<div class="row"><small>{{p.material}}</small><button class="add" @click="add(i)">+ Add to bag</button></div></article></div></section>
+<section id="about"><img src="../home/5.jpg" alt="Sunlit reading nook" loading="lazy"><div><span class="tag">The studio</span><h2>Space to <em>pause.</em></h2><p>We start with a small ritual: an hour by the window, a book left open, the last cup of tea. Our collection is built around those ordinary moments.</p><a href="#shop">Browse all pieces ↗</a></div></section>
+<footer><a href="../">← All studies</a><span>Concept store · 03 / 03</span><a href="../sola/">Next project ↗</a></footer>
+<dialog ref="detail" data-lenis-prevent><div class="row"><h2>{{product.title}}</h2><button aria-label="Close" @click="$refs.detail.close()">×</button></div><img :src="product.src" :alt="product.title"><p>{{product.material}} · {{product.size}}</p><div class="row"><button @click="move(-1)">←</button>${{product.price}} USD<button @click="move(1)">→</button></div><button class="buy" @click="$refs.detail.close();add()">Add to bag</button></dialog>
+<dialog ref="bag" @click.self="$refs.bag.close()" aria-label="Shopping bag" data-lenis-prevent>
+<div class="row"><h2>{{order?'Order preview':'Your bag'}} ({{count}})</h2><button aria-label="Close" @click="$refs.bag.close()">×</button></div>
+<p v-if="!count">Your bag is empty.</p>
+<div class="row line" v-for="(x,i) in bag"><strong>{{x.name}}</strong><span style="white-space:nowrap"><button v-if="!order" aria-label="Decrease" @click="step(i,-1)">−</button>　{{x.qty}}　<button v-if="!order" aria-label="Increase" @click="step(i,1)">+</button></span><span>${{x.price*x.qty}}</span></div>
+<div v-if="count" class="row">Subtotal <b>${{total}} USD</b></div>
+<button class="buy" v-if="count" @click="order=!order">{{order?'Edit bag':'Review order →'}}</button>
+<small>Portfolio demo · No payment or order will be processed.</small>
+</dialog>
+</div></body></html>

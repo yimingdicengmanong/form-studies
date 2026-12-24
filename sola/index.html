@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SOLA — 01 · Acetate sunglasses</title><meta name="description" content="Discover Sola 01 handmade acetate sunglasses in three hues. Explore the sculpted frame and lenses in interactive 3D.">  <script type="module" crossorigin src="../assets/ScrollTrigger-DzglMmiY.js"></script>
+  <script type="module" crossorigin src="../assets/studio-C8HRcUIh.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/ScrollTrigger-DpdX3jHc.css">
+  <link rel="stylesheet" crossorigin href="../assets/studio-B_YnmyoC.css">
+</head>
+<body class="sola"><div id="app" v-cloak>
+<div class="reel"><div class="sticky">
+<header><a href="../" class="logo" title="All projects">SOLA<sup>®</sup></a><nav><a href="#object">Eyewear</a><a href="#design">Design</a><a href="#specs">Fit & care</a></nav><button @click="open">Bag ({{count}})　<svg width="17" height="19" viewBox="0 0 18 20" stroke="currentColor" fill="none"><path d="M2 6h14l1 13H1zM6 8V4a3 3 0 0 1 6 0v4"/></svg></button></header>
+<div id="object"></div><div class="visual"><div class="rings"></div><div class="shadow"></div>
+<div class="stage" tabindex="0" role="group" aria-label="3D product · Drag or use arrow keys to rotate"></div></div>
+<div class="intro copy"><div class="tag">Collection Nº 01　/　Sun</div>
+<h1>Sola <em>01</em></h1>
+<p>Sculpted acetate. Soft geometry.<br> A warm filter for the everyday.</p></div>
+<div class="story copy"><div class="tag">02　/　Design</div><h2>Layer by<br><em>layer.</em></h2><p>Two tinted lenses sit inside a gently curved acetate rim. Scroll back to see the fit.</p></div>
+<div class="picker">
+<div class="tag">Finish　<span aria-live="polite">{{product.colors[shade][0]}}</span></div>
+<div class="samples"><button v-for="([name,color],i) in product.colors" :style="{background:color}" :aria-label="name" :aria-pressed="i===shade" @click="choose(i)"></button></div>
+<button class="buy add" @click="add()">Add to bag　 /　 ${{product.price}} <span>↗</span></button></div>
+<div class="rotate"><button data-turn="-.75" aria-label="Rotate left">←</button><button class="tag" data-turn="0">⟲　Drag to rotate</button><button data-turn=".75" aria-label="Rotate right">→</button></div>
+<a href="#specs" class="down tag">↓　Scroll to explore</a></div><div id="design"></div></div>
+<section id="specs"><div class="tag">Frame notes　 /　 03</div><h2>Made to fit.</h2>
+<div class="row"><span>Measurements</span><b>51 □ 21 — 145 mm</b></div><div class="row"><span>Frame</span><b>Polished acetate</b></div><div class="row"><span>Lenses</span><b>Tinted nylon</b></div><div class="row"><span>Care</span><b>Rinse with water. Dry with a soft cloth.</b></div>
+<div class="row"><a href="#app">↑ Back to top</a><button class="buy" @click="add()">Add {{product.title}}　↗</button></div></section>
+<footer><a href="../">← All studies</a><span>Concept store · 01 / 03</span><a href="../orbit/">Next project ↗</a></footer>
+<dialog ref="bag" @click.self="$refs.bag.close()" aria-label="Shopping bag" data-lenis-prevent>
+<div class="row"><h2>{{order?'Order preview':'Your bag'}} ({{count}})</h2><button aria-label="Close" @click="$refs.bag.close()">×</button></div>
+<p v-if="!count">Your bag is empty.</p>
+<div class="row line" v-for="(x,i) in bag"><strong>{{x.name}}</strong><span style="white-space:nowrap"><button v-if="!order" aria-label="Decrease" @click="step(i,-1)">−</button>　{{x.qty}}　<button v-if="!order" aria-label="Increase" @click="step(i,1)">+</button></span><span>${{x.price*x.qty}}</span></div>
+<div v-if="count" class="row">Subtotal <b>${{total}} USD</b></div>
+<button class="buy" v-if="count" @click="order=!order">{{order?'Edit bag':'Review order →'}}</button>
+<small>Portfolio demo · No payment or order will be processed.</small>
+</dialog>
+</div></body></html>
