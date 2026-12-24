@@ -8,7 +8,8 @@ await p.setContent('<style>body{margin:0}div{display:inline-grid}img{width:220px
 await p.screenshot({path:'photos.png',clip:{x:0,y:0,width:1120,height:370}});return}
 let errors=[]
 p.on('pageerror',e=>errors.push(e.message))
-p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,160))})
+p.on('console',m=>{if(m.type()==='error')errors.push(m.location().url+' '+m.text().slice(0,160))})
+p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
 for(let w of [1440,390]){
 await p.setViewportSize({width:w,height:w==390?844:900})
 for(let name of ['sola','orbit','linden','']){
